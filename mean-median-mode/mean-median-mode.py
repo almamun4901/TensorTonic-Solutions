@@ -1,0 +1,23 @@
+from collections import Counter
+import numpy as np
+
+def mean_median_mode(x: list) -> dict:
+    """
+    Returns a dictionary with mean, median, and mode.
+    """
+    # Write code here
+    x = np.asarray(x, dtype=float)
+
+    mean = np.mean(x)
+    median = np.median(x)
+
+    values, counts = np.unique(x, return_counts = True)
+    modes = values[counts.argmax()]
+
+    res = {
+        'mean': mean,
+        'median': median,
+        'mode': modes
+    }
+    return res
+    pass
